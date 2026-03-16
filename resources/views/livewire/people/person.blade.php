@@ -1,7 +1,9 @@
-<div class="flex flex-col justify-end rounded dark:text-neutral-200 bg-white dark:bg-neutral-700 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)]">
+<div class="flex flex-col justify-end dark:text-neutral-200 glass-card overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
     {{-- image --}}
-    <div class="p-2">
-        <x-image.photo :person="$person" />
+    <div class="p-2 relative w-full pt-[100%]">
+        <div class="absolute inset-0 p-2 object-cover transition-transform duration-500 hover:scale-105">
+            <x-image.photo :person="$person" />
+        </div>
     </div>
 
     {{-- lifetime & age --}}

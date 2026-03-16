@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) ?: 'en' }}" dir="ltr" x-data="tallstackui_darkTheme({ dark: true })"
     x-bind:class="{
         'dark bg-gray-900': darkTheme,
-        'bg-gray-100': !darkTheme
+        'bg-gray-50': !darkTheme
     }">
 
 <head>
@@ -33,8 +33,16 @@
     @stack('styles')
 </head>
 
-<body class="font-sans antialiased">
-    <div class="min-h-screen">
+<body class="font-sans antialiased text-gray-900 dark:text-gray-100 selection:bg-primary-default selection:text-white">
+    <!-- Background Design -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none transition-colors duration-500 bg-gray-50 dark:bg-gray-900">
+        <!-- Subtle gradient orb top right -->
+        <div class="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-primary-default/20 dark:bg-primary-default/10 blur-[120px]"></div>
+        <!-- Subtle gradient orb bottom left -->
+        <div class="absolute bottom-[-10%] left-[-5%] w-[50vw] h-[50vw] rounded-full bg-accent-default/20 dark:bg-accent-default/10 blur-[140px]"></div>
+    </div>
+
+    <div class="min-h-screen relative flex flex-col">
         <!-- notifications -->
         <x-ts-toast />
 
@@ -45,7 +53,7 @@
         @include('layouts.partials.header')
 
         <!-- main content -->
-        <main>
+        <main class="flex-grow w-full max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
             {{ $slot }}
         </main>
 

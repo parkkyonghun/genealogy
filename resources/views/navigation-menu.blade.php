@@ -1,11 +1,11 @@
-<nav x-data="{ open: false }" class="border-b border-gray-100 bg-neutral-200 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-200">
+<nav x-data="{ open: false }" class="border-b border-gray-200/50 dark:border-gray-700/50 bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg text-neutral-600 dark:text-neutral-200 sticky top-0 z-40">
     {{-- primary navigation menu --}}
     <div class="flex gap-5 px-2 min-h-16">
         <div class="flex flex-grow gap-5">
             {{-- logo --}}
             <div class="flex items-center shrink-0">
-                <a href="{{ route('home') }}" title="{{ __('app.home') }}">
-                    <x-svg.genealogy class="size-12 fill-dark dark:fill-neutral-400 hover:fill-primary-300 dark:hover:fill-primary-300" alt="genealogy" />
+                <a href="{{ route('home') }}" title="{{ __('app.home') }}" class="group transition-transform duration-300 hover:scale-105">
+                    <x-svg.genealogy class="size-12 fill-primary-default dark:fill-primary-default drop-shadow-md group-hover:fill-accent-default" alt="genealogy" />
                 </a>
             </div>
 

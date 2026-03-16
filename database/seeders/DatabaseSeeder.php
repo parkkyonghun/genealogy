@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             DemoSeeder::class,
 
             // TreeSeeder::class,
+            CambodianRoyalFamilySeeder::class,
         ]);
 
         // -----------------------------------------------------------------------

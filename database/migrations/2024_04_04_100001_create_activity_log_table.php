@@ -26,9 +26,6 @@ return new class extends Migration
 
             $table->timestamps();
         });
-
-        // Add index on updated_at
-        DB::statement('ALTER TABLE `' . config('activitylog.table_name') . '` ADD INDEX `updated_at_index` (`updated_at`)');
     }
 
     /**
