@@ -11,7 +11,7 @@
             <a href="https://www.facebook.com/" class="mr-6" target="_blank" aria-label="Visit Facebook" title="Facebook">
                 <x-ts-icon icon="tabler.brand-facebook" class="text-neutral-900 dark:text-neutral-200" />
             </a>
-            <a href="https://twitter.com/Kreaweb_be" class="mr-6" target="_blank" aria-label="Visit X (formerly Twitter)" title="X">
+            <a href="https://twitter.com/" class="mr-6" target="_blank" aria-label="Visit X (formerly Twitter)" title="X">
                 <x-ts-icon icon="tabler.brand-x" class="text-neutral-900 dark:text-neutral-200" />
             </a>
             <a href="https://www.instagram.com/" class="mr-6" target="_blank" aria-label="Visit Instagram" title="Instagram">
@@ -20,10 +20,10 @@
             <a href="https://www.linkedin.com/" class="mr-6" target="_blank" aria-label="Visit LinkedIn" title="LinkedIn">
                 <x-ts-icon icon="tabler.brand-linkedin" class="text-neutral-900 dark:text-neutral-200" />
             </a>
-            <a href="https://www.youtube.com/channel/UClUVszEUeb-nY7qM00ERCHg" class="mr-6" target="_blank" aria-label="Visit YouTube" title="YouTube">
+            <a href="https://www.youtube.com/" class="mr-6" target="_blank" aria-label="Visit YouTube" title="YouTube">
                 <x-ts-icon icon="tabler.brand-youtube" class="text-neutral-900 dark:text-neutral-200" />
             </a>
-            <a href="https://github.com/MGeurts" class="" target="_blank" aria-label="Visit GitHub" title="GitHub">
+            <a href="https://github.com/" class="" target="_blank" aria-label="Visit GitHub" title="GitHub">
                 <x-ts-icon icon="tabler.brand-github" class="text-neutral-900 dark:text-neutral-200" />
             </a>
         </div>
@@ -35,7 +35,7 @@
             <!-- Logo Section -->
             <div class="flex justify-center md:justify-start">
                 <a href="{{ route('home') }}" aria-label="Go to Home" title="Home">
-                    <x-svg.genealogy class="size-48 fill-dark dark:fill-neutral-400 hover:fill-primary-300 dark:hover:fill-primary-300" alt="Genealogy Logo" />
+                    <x-svg.trorkol-logo class="h-24 w-auto fill-dark dark:fill-neutral-400 hover:fill-primary-300 dark:hover:fill-primary-300" alt="Trorkol" />
                 </a>
             </div>
 
