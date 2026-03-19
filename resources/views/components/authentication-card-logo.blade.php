@@ -1,1 +1,1 @@
-<img src="{{ asset('img/genealogy.svg') }}" class="size-48" alt="Khmer Genealogy" />
+<img src="{{ asset('img/trorkol-logo.svg') }}" class="size-48" alt="Trorkol Genealogy" />

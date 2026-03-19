@@ -5,7 +5,7 @@
             {{-- logo --}}
             <div class="flex items-center shrink-0">
                 <a href="{{ route('home') }}" title="{{ __('app.home') }}" class="group transition-transform duration-300 hover:scale-105">
-                    <x-svg.genealogy class="size-12 fill-primary-default dark:fill-primary-default drop-shadow-md group-hover:fill-accent-default" alt="genealogy" />
+                    <x-svg.trorkol-logo class="h-10 w-auto fill-primary-default dark:fill-primary-default drop-shadow-md group-hover:fill-accent-default" alt="Trorkol" />
                 </a>
             </div>
 
