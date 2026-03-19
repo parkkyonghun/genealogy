@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'log_all_queries'                => 'Log ALL database queries',
-    'log_all_queries_slow'           => 'Log all SLOW database queries',
-    'log_all_queries_slow_threshold' => 'Threshold (in ms)',
-    'log_all_queries_nplusone'       => 'Log all (N+1) database queries',
+    'log_all_queries'                => 'កត់ត្រាសំណួរមូលដ្ឋានទិន្នន័យទាំងអស់',
+    'log_all_queries_slow'           => 'កត់ត្រាសំណួរមូលដ្ឋានទិន្នន័យយឺតទាំងអស់',
+    'log_all_queries_slow_threshold' => 'កម្រិតពន្លឺ (ជា ms)',
+    'log_all_queries_nplusone'       => 'កត់ត្រាសំណួរមូលដ្ឋានទិន្នន័យ (N+1) ទាំងអស់',
 ];
