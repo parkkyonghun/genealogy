@@ -13,74 +13,74 @@ return [
     |
     */
 
-    'agree'              => 'I agree to the :terms_of_service and :privacy_policy',
-    'already_registered' => 'Already registered',
+    'agree'              => 'ខ្ញុំយល់ព្រមតាម :terms_of_service និង :privacy_policy',
+    'already_registered' => 'បានចុះឈ្មោះរួចហើយ',
 
-    'back' => 'Back',
+    'back' => 'ត្រឡប់ក្រោយ',
 
-    'change_password'         => 'Change Password',
-    'change_password_success' => 'Your password has changed',
-    'change_password_error'   => 'Uh-oh, change password failed',
+    'change_password'         => 'ផ្លាស់ប្តូរពាក្យសម្ងាត់',
+    'change_password_success' => 'ពាក្យសម្ងាត់របស់អ្នកត្រូវបានផ្លាស់ប្តូរ',
+    'change_password_error'   => 'អូ ការផ្លាស់ប្តូរពាក្យសម្ងាត់បរាជ័យ',
 
-    'developer' => 'Developer',
+    'developer' => 'អ្នកអភិវឌ្ឍន៍',
 
-    'email' => 'Email',
+    'email' => 'អ៊ីមែល',
 
-    'failed'                    => 'These credentials do not match our records.',
-    'forgot_password'           => 'Forgot Password?',
-    'forgot_password_message'   => 'Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.',
-    'email_password_reset_link' => 'Send Link',
+    'failed'                    => 'ព័ត៌មានសម្ងាត់ទាំងនេះមិនត្រូវនឹងកំណត់ត្រារបស់យើងទេ។',
+    'forgot_password'           => 'ភ្លេចពាក្យសម្ងាត់?',
+    'forgot_password_message'   => 'ភ្លេចពាក្យសម្ងាត់របស់អ្នកមែនទេ? មិនអីទេ។ គ្រាន់តែប្រាប់យើងអំពីអាសយដ្ឋានអ៊ីមែលរបស់អ្នក ហើយយើងនឹងផ្ញើតំណភ្ជាប់កំណត់ពាក្យសម្ងាត់ឡើងវិញទៅអ្នកដែលអនុញ្ញាតឱ្យអ្នកជ្រើសរើសថ្មី។',
+    'email_password_reset_link' => 'ផ្ញើតំណ',
 
-    'guest' => 'Guest',
+    'guest' => 'ភ្ញៀវ',
 
-    'have_an_account' => 'I have an Account',
+    'have_an_account' => 'ខ្ញុំមានគណនី',
 
-    'invitation_accepted' => 'Great! You have accepted the invitation to join team :team.',
+    'invitation_accepted' => 'អស្ចារ្យ! អ្នកបានទទួលយកការអញ្ជើញចូលរួមក្រុម :team។',
 
-    'login'  => 'Login',
-    'logout' => 'Logout',
+    'login'  => 'ចូល',
+    'logout' => 'ចាកចេញ',
 
-    'need_account'              => 'Need an Account?',
-    'new_password'              => 'New Password',
-    'new_password_confirmation' => 'Confirm New Password',
+    'need_account'              => 'ត្រូវការគណនី?',
+    'new_password'              => 'ពាក្យសម្ងាត់ថ្មី',
+    'new_password_confirmation' => 'បញ្ជាក់ពាក្យសម្ងាត់ថ្មី',
 
-    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'throttle' => 'មានការព្យាយាមចូលច្រើនពេក។ សូមព្យាយាមម្តងទៀតក្នុងរយៈពេល :seconds វិនាទី។',
 
-    'old_password' => 'Old Password',
-    'or'           => 'or',
+    'old_password' => 'ពាក្យសម្ងាត់ចាស់',
+    'or'           => 'ឬ',
 
-    'password'              => 'Password',
-    'password_confirmation' => 'Repeat Password',
-    'permissions'           => 'Permisssions',
+    'password'              => 'ពាក្យសម្ងាត់',
+    'password_confirmation' => 'បញ្ជាក់ពាក្យសម្ងាត់',
+    'permissions'           => 'សិទ្ធិ',
 
-    'register'       => 'Register',
-    'remember_me'    => 'Remember me',
-    'reset_password' => 'Reset Password',
-    'role'           => 'Role',
+    'register'       => 'ចុះឈ្មោះ',
+    'remember_me'    => 'ចងចាំខ្ញុំ',
+    'reset_password' => 'កំណត់ពាក្យសម្ងាត់ឡើងវិញ',
+    'role'           => 'តួនាទី',
 
-    'send_reset_password_link' => 'Send Reset Password Link',
+    'send_reset_password_link' => 'ផ្ញើតំណកំណត់ពាក្យសម្ងាត់ឡើងវិញ',
 
-    'team'    => 'team',
-    'to_join' => 'to join',
+    'team'    => 'ក្រុម',
+    'to_join' => 'ដើម្បីចូលរួម',
 
     '2fa'                       => '2FA',
-    '2_factor_authentification' => 'Two Factor Authentifacation',
-    'confirm_code'              => 'Please confirm access to your account by entering the authentication code provided by your authenticator application.',
-    'confirm_recovery_code'     => 'Please confirm access to your account by entering one of your emergency recovery codes.',
-    'code'                      => 'Code',
-    'recovery_code'             => 'Recovery Code',
-    'use_recovery_code'         => 'Use a recovery code',
-    'use_authentification_code' => 'Use an authentication code',
+    '2_factor_authentification' => 'ការផ្ទៀងផ្ទាត់ពីរកត្តា',
+    'confirm_code'              => 'សូមបញ្ជាក់ការចូលប្រើគណនីរបស់អ្នកដោយបញ្ចូលលេខកូដផ្ទៀងផ្ទាត់ដែលផ្តល់ដោយកម្មវិធីផ្ទៀងផ្ទាត់របស់អ្នក។',
+    'confirm_recovery_code'     => 'សូមបញ្ជាក់ការចូលប្រើគណនីរបស់អ្នកដោយបញ្ចូលលេខកូដសង្គ្រោះបន្ទាន់មួយ។',
+    'code'                      => 'លេខកូដ',
+    'recovery_code'             => 'លេខកូដសង្គ្រោះ',
+    'use_recovery_code'         => 'ប្រើលេខកូដសង្គ្រោះ',
+    'use_authentification_code' => 'ប្រើលេខកូដផ្ទៀងផ្ទាត់',
 
-    'confirm_password'         => 'Confirm Password',
-    'confirm_password_message' => 'For your security, please confirm your password to continue.',
-    'secure_area'              => 'This is a secure area of the application. Please confirm your password before continuing.',
-    'cancel'                   => 'Cancel',
-    'confirm'                  => 'Confirm',
+    'confirm_password'         => 'បញ្ជាក់ពាក្យសម្ងាត់',
+    'confirm_password_message' => 'ដើម្បីសុវត្ថិភាពរបស់អ្នក សូមបញ្ជាក់ពាក្យសម្ងាត់របស់អ្នកដើម្បីបន្ត។',
+    'secure_area'              => 'នេះជាតំបន់សុវត្ថិភាពនៃកម្មវិធី។ សូមបញ្ជាក់ពាក្យសម្ងាត់របស់អ្នកមុនពេលបន្ត។',
+    'cancel'                   => 'បោះបង់',
+    'confirm'                  => 'បញ្ជាក់',
 
-    'verify_email' => 'Before continuing, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.',
-    'link_send'    => 'A new verification link has been sent to the email address you provided in your profile settings.',
-    'resend'       => 'Resend Verification Email',
-    'edit_profile' => 'Edit Profile',
+    'verify_email' => 'មុនពេលបន្ត តើអ្នកអាចផ្ទៀងផ្ទាត់អាសយដ្ឋានអ៊ីមែលរបស់អ្នកដោយចុចលើតំណដែលយើងទើបផ្ញើទៅអ្នកបានទេ? ប្រសិនបើអ្នកមិនបានទទួលអ៊ីមែល យើងនឹងរីករាយផ្ញើអ្នកមួយទៀត។',
+    'link_send'    => 'តំណផ្ទៀងផ្ទាត់ថ្មីត្រូវបានផ្ញើទៅអាសយដ្ឋានអ៊ីមែលដែលអ្នកបានផ្តល់នៅក្នុងការកំណត់ប្រវត្តិរូបរបស់អ្នក។',
+    'resend'       => 'ផ្ញើអ៊ីមែលផ្ទៀងផ្ទាត់ម្តងទៀត',
+    'edit_profile' => 'កែសម្រួលប្រវត្តិរូប',
 
 ];
