@@ -120,3 +120,143 @@ fd57b3d feat(01-wave3): replace English strings in lang/km/auth.php with Khmer U
 ## Verification
 
 All acceptance criteria verified via grep after each task. No English strings remain in any `lang/km/*.php` file.
+
+---
+
+# Wave 4: Logo Integration & Responsive Layout
+
+**Completed:** 2026-03-19
+**Status:** Done
+**Depends on:** Wave 1, Wave 2
+
+## Tasks Completed
+
+### Task 4.1 — Navigation & Auth Card Logo
+- `navigation-menu.blade.php:8` — `<x-svg.genealogy>` → `<x-svg.trorkol-logo>`, alt="Trorkol"
+- `authentication-card-logo.blade.php:1` — `genealogy.svg` → `trorkol-logo.svg`, alt="Trorkol Genealogy"
+- Committed: `feat(01-wave4): Replace genealogy logo with trorkol-logo in navigation and auth card`
+
+### Task 4.2 — Footer Logo
+- `footer.blade.php:38` — `<x-svg.genealogy>` → `<x-svg.trorkol-logo>`, alt="Trorkol"
+- Contact info already generic (no personal data present)
+- Committed: `feat(01-wave4): Replace genealogy logo with trorkol-logo in footer`
+
+### Task 4.3 — Responsive Verification
+- `app.blade.php:56` — `max-w-7xl mx-auto` confirmed on `<main>`
+- `navigation-menu.blade.php:189` — `md:hidden` on hamburger wrapper confirmed
+- `navigation-menu.blade.php:40,180,183` — `md:flex` on desktop nav confirmed
+- `navigation-menu.blade.php:190` — hamburger `@click="open = ! open"` confirmed
+- No responsive classes removed during edits
+
+## Files Modified
+- `resources/views/navigation-menu.blade.php` — logo component swap
+- `resources/views/components/authentication-card-logo.blade.php` — logo source swap
+- `resources/views/layouts/partials/footer.blade.php` — logo component swap
+
+## Commits
+
+```
+dc0b6e2 feat(01-wave4): Replace genealogy logo with trorkol-logo in navigation and auth card
+89e4a53 feat(01-wave4): Replace genealogy logo with trorkol-logo in footer
+```
+
+## Verification
+
+All acceptance criteria verified via grep after each task. No `<x-svg.genealogy>` references remain in navigation, auth card, or footer. Responsive breakpoints and hamburger menu intact.
+
+---
+
+# Wave 5: Typography & Font Configuration
+
+**Completed:** 2026-03-19
+**Status:** Done
+**Depends on:** Wave 1
+
+## Tasks Completed
+
+### Task 5.1 — Verify Google Fonts & Tailwind Font Families
+- Verified `app.blade.php:24` Google Fonts link includes `Hanuman:wght@400;700`, `Koulen`, and `display=swap`
+- Verified `tailwind.config.js:163` — `fontFamily.sans: ['Hanuman', ...defaultTheme.fontFamily.sans]`
+- Verified `tailwind.config.js:164` — `fontFamily.koulen: ['Koulen', 'sans-serif']`
+- No changes needed — all criteria already satisfied
+- Build confirmed font declarations valid after CSS changes
+
+### Task 5.2 — Heading Hierarchy & Base Typography
+- Added `@layer base` block to `resources/css/app.css`
+- `html { font-size: 100%; }` — 16px base, WCAG AA compliant
+- `body { @apply text-base leading-relaxed; }` — comfortable Khmer reading
+- `h1 { @apply text-4xl font-bold tracking-tight; }` — 2rem
+- `h2 { @apply text-2xl font-semibold tracking-tight; }` — 1.5rem
+- `h3 { @apply text-xl font-semibold; }` — 1.25rem
+- `h4 { @apply text-lg font-medium; }`
+- Committed: `feat(01-wave5): add @layer base heading hierarchy (h1-h4), base font-size 100%, and body text-base with leading-relaxed`
+
+## Requirements Satisfied
+- TYPE-01: Google Fonts loaded with Hanuman + Koulen, `display=swap`
+- TYPE-02: Heading hierarchy defined (h1–h4) with appropriate sizes
+- TYPE-03: Base font-size 100% (16px/1rem), body text-base with leading-relaxed
+
+## Files Modified
+- `resources/css/app.css` — `@layer base` heading hierarchy, base font-size, body typography
+
+## Verification
+All acceptance criteria verified via grep. `npm run build` exits with code 0.
+
+---
+
+# Wave 6: Heritage Styling & Assets
+
+**Completed:** 2026-03-19
+**Status:** Done
+**Depends on:** Wave 1, Wave 2
+
+## Tasks Completed
+
+### Task 6.1 — Empty State SVG Component
+- Created `resources/views/components/svg/empty-state.blade.php`
+- SVG illustration: tree with brown trunk (`#A67B5B`), muted green canopy (`#8BA888`), cream background circle (`#FFF8F0`)
+- 200×200 viewBox with `{!! $attributes !!}` for flexible sizing
+- Follows `person-no-image.blade.php` Blade component pattern
+- Committed: `feat(01-wave6): Create empty-state SVG tree component with heritage colors`
+
+### Task 6.2 — Image Utility Classes & Photo Component
+- Added `.img-warm-border` in `@layer utilities`: `border-2 rounded-lg shadow-sm` with `#D4B896` border
+- Added `.img-heritage-frame` in `@layer utilities`: `border-4 rounded-xl p-1` with `rgba(139,105,20,0.3)` border and warm gradient background
+- Updated `photo.blade.php`: image default classes changed from `rounded shadow-lg` to `rounded-lg shadow-sm border border-[#D4B896]/50`
+- Committed: `feat(01-wave6): Add img-warm-border and img-heritage-frame CSS utilities, update photo component styling`
+
+### Task 6.3 — Hero Welcome Utility Class
+- Added `.hero-welcome` in `@layer utilities`
+- Warm gradient: `from-[#FFF8F0] via-white to-[#F5E6D3]`
+- Dark mode: `dark:from-gray-900 dark:via-gray-800 dark:to-[#1A1510]`
+- Includes `rounded-2xl p-8 shadow-lg border border-[#D4B896]/30`
+- Committed: `feat(01-wave6): Add hero-welcome utility class with warm gradient and dark mode support`
+
+## Requirements Satisfied
+- ASSET-01: Hero welcome section styling available via `.hero-welcome` utility
+- ASSET-02: Empty state SVG component with warm/earthy tree illustration
+- ASSET-03: Image warm border and heritage frame utilities
+- DESIGN-03: Heritage card and image styling consistent with warm palette
+- COPY-02: Hero welcome class ready for Khmer-first welcome sections
+
+## Files Created
+- `resources/views/components/svg/empty-state.blade.php`
+
+## Files Modified
+- `resources/css/app.css` — `.img-warm-border`, `.img-heritage-frame`, `.hero-welcome` utilities
+- `resources/views/components/image/photo.blade.php` — rounded-lg and warm border styling
+
+## Commits
+
+```
+69ba552 feat(01-wave6): Create empty-state SVG tree component with heritage colors
+b6d9c7e feat(01-wave6): Add img-warm-border and img-heritage-frame CSS utilities, update photo component styling
+(see git log for hero-welcome commit)
+```
+
+## Verification
+
+All acceptance criteria verified via grep after each task:
+- `empty-state.blade.php` contains `{!! $attributes !!}`, `viewBox="0 0 200 200"`, `#A67B5B`, `#8BA888`
+- `app.css` contains `.img-warm-border`, `.img-heritage-frame`, `.hero-welcome` with `bg-gradient-to-br` and dark mode variants
+- `photo.blade.php` contains `rounded-lg` and `border` styling
