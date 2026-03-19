@@ -1,0 +1,22 @@
+# Roadmap: Family Genealogy App
+
+## Phase 1: Foundation & Visual Identity
+**Goal**: Establish warm, family-oriented visual foundation with Khmer localization
+**Requirements**: DESIGN-01, DESIGN-02, DESIGN-03, DESIGN-04, BRAND-01, BRAND-02, BRAND-03, TYPE-01, TYPE-02, TYPE-03, COPY-01, COPY-02, COPY-03, COPY-04, ASSET-01, ASSET-02, ASSET-03
+**Success Criteria**:
+1. Consistent warm/earthy color palette across all pages
+2. Custom tree-themed logo visible in header
+3. Khmer text properly displayed throughout UI
+4. Responsive layout working on mobile and desktop
+
+## Phase 2: Enhancement & Polish
+**Goal**: Add advanced visual features and usability improvements
+**Requirements**: VIS-01, VIS-02, VIS-03, VIS-04, CUST-01, CUST-02, CUST-03
+**Success Criteria**:
+1. Interactive family tree visualization functional
+2. Theme customization options working
+3. Accessibility features (font sizing) usable
+4. All v1 and v2 requirements covered
+
+---
+*Roadmap created: 2026-03-19*
