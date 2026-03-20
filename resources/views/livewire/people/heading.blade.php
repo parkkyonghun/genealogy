@@ -29,6 +29,11 @@
                 {{ __('app.family_chart') }}
             </x-ts-button>
 
+            <x-ts-button href="/people/{{ $person->id }}/tree" color="{{ request()->routeIs('people.tree') ? 'warning' : 'secondary' }}" class="mb-3 mr-2 text-sm text-white">
+                <x-ts-icon icon="tabler.git-merge" class="size-5" />
+                {{ __('app.family_tree') }}
+            </x-ts-button>
+
             <x-ts-button href="/people/{{ $person->id }}/history" color="{{ request()->routeIs('people.history') ? 'warning' : 'info' }}" class="mb-3 mr-2 text-sm text-white">
                 <x-ts-icon icon="tabler.history" class="size-5" />
                 {{ __('app.history') }}
