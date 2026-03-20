@@ -134,4 +134,8 @@ return [
 
     'theme_light' => 'Light mode',
     'theme_dark'  => 'Dark mode',
+
+    // Font size
+    'font_increase' => 'Increase font size',
+    'font_decrease' => 'Decrease font size',
 ];

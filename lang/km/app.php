@@ -134,4 +134,8 @@ return [
 
     'theme_light' => 'របោះពន្លឺ',
     'theme_dark'  => 'របោះងងឹត',
+
+    // Font size
+    'font_increase' => 'ធំអក្សរ',
+    'font_decrease' => 'តូចអក្សរ',
 ];
