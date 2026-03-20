@@ -49,6 +49,7 @@ Route::middleware([
         Route::get('people/{person}/ancestors', 'ancestors')->name('people.ancestors');
         Route::get('people/{person}/descendants', 'descendants')->name('people.descendants');
         Route::get('people/{person}/chart', 'chart')->name('people.chart');
+        Route::get('people/{person}/tree', 'tree')->name('people.tree');
         Route::get('people/{person}/history', 'history')->name('people.history');
         Route::get('people/{person}/datasheet', 'datasheet')->name('people.datasheet');
         Route::get('people/{person}/add-father', 'addFather')->name('people.add-father');

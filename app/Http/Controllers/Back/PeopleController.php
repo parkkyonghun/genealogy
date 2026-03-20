@@ -62,6 +62,11 @@ class PeopleController extends Controller
         return view('back.people.chart', compact('person'));
     }
 
+    public function tree(Person $person): View
+    {
+        return view('back.people.tree', compact('person'));
+    }
+
     public function history(Person $person): View
     {
         return view('back.people.history', compact('person'));
