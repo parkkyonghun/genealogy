@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) ?: 'en' }}" dir="ltr" x-data="tallstackui_darkTheme({ dark: true })"
+<html lang="{{ str_replace('_', '-', app()->getLocale()) ?: 'en' }}" dir="ltr"
+    x-data="tallstackui_darkTheme({ dark: localStorage.getItem('trorkol-theme') !== 'light' })"
+    x-init="$watch('darkTheme', (val) => localStorage.setItem('trorkol-theme', val ? 'dark' : 'light'))"
     x-bind:class="{
         'dark bg-gray-900': darkTheme,
         'bg-gray-50': !darkTheme
@@ -33,7 +35,7 @@
     @stack('styles')
 </head>
 
-<body class="font-sans antialiased text-gray-900 dark:text-gray-100 selection:bg-primary-default selection:text-white">
+<body class="font-sans antialiased text-gray-900 dark:text-gray-100 selection:bg-primary-default selection:text-white theme-transition">
     <!-- Background Design -->
     <div class="fixed inset-0 z-[-1] pointer-events-none transition-colors duration-500 bg-gray-50 dark:bg-gray-900">
         <!-- Subtle gradient orb top right -->
