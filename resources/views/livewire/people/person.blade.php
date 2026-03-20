@@ -78,5 +78,14 @@
                 </x-ts-button>
             </a>
         </div>
+
+        <div class="flex-1 flex-grow max-w-full min-w-max text-end">
+            <a href="/people/{{ $person->id }}/tree">
+                <x-ts-button color="secondary" class="text-sm">
+                    <x-ts-icon icon="tabler.git-merge" class="size-5" />
+                    {{ __('app.show_tree') }}
+                </x-ts-button>
+            </a>
+        </div>
     </div>
 </div>
