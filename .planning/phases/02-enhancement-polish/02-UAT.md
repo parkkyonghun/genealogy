@@ -1,9 +1,9 @@
 ---
-status: complete
+status: diagnosed
 phase: 02-enhancement-polish
 source: SUMMARY.md
 started: 2026-03-20T11:30:00Z
-updated: 2026-03-20T11:35:00Z
+updated: 2026-03-20T11:36:00Z
 ---
 
 ## Current Test
@@ -65,7 +65,10 @@ skipped: 0
   reason: "User reported: Fails the button is disabled"
   severity: major
   test: 6
-  root_cause: ""
-  artifacts: []
-  missing: []
-  debug_session: ""
+  root_cause: "Missing Alpine.start() call in resources/js/app.js — the alpine:init event listener never fires because Alpine is never explicitly started, so the fontSize store is never registered, making $store.fontSize undefined"
+  artifacts:
+    - path: "resources/js/app.js"
+      issue: "Missing Alpine.start() call after store registration"
+  missing:
+    - "Add Alpine.start() at the end of app.js after the fontSize store registration"
+  debug_session: ".planning/debug/font-size-disabled.md"
