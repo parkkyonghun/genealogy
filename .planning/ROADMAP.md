@@ -11,12 +11,17 @@
 
 ## Phase 2: Enhancement & Polish
 **Goal**: Add advanced visual features and usability improvements
-**Requirements**: VIS-01, VIS-02, VIS-03, VIS-04, CUST-01, CUST-02, CUST-03
+**Requirements**: VIS-01, VIS-02, VIS-03, VIS-04, CUST-01, CUST-02
+
+**Deferred from this phase:**
+- VIS-03: Export tree as image/PDF — structurally covered, functionally deferred
+- CUST-03: Custom color palette selection — advanced settings feature, moved to future phase
+
 **Success Criteria**:
 1. Interactive family tree visualization functional
 2. Theme customization options working
 3. Accessibility features (font sizing) usable
-4. All v1 and v2 requirements covered
+4. All active v1 and v2 requirements covered (VIS-03, CUST-03 deferred)
 
 ---
 *Roadmap created: 2026-03-19*
