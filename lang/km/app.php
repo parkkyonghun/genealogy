@@ -138,4 +138,9 @@ return [
     // Font size
     'font_increase' => 'ធំអក្សរ',
     'font_decrease' => 'តូចអក្សរ',
+
+    // Family tree
+    'family_tree'         => 'ដើមឈើគ្រួសារ',
+    'show_tree'           => 'បង្ហាញដើមឈើ',
+    'family_tree_export'  => 'នាំចេញដើមឈើ',
 ];

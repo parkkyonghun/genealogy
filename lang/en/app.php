@@ -138,4 +138,9 @@ return [
     // Font size
     'font_increase' => 'Increase font size',
     'font_decrease' => 'Decrease font size',
+
+    // Family tree
+    'family_tree'         => 'Family Tree',
+    'show_tree'           => 'Show Tree',
+    'family_tree_export'  => 'Export Tree',
 ];
