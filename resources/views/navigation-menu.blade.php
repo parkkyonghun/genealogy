@@ -177,6 +177,23 @@
         </div>
 
         <div class="flex flex-col place-items-center">
+            <div class="hidden md:flex md:items-center gap-1" x-data>
+                <button type="button"
+                    class="font-scale-btn"
+                    title="{{ __('app.font_decrease') }}"
+                    @click="$store.fontSize.decrease()"
+                    :disabled="$store.fontSize.atMin">
+                    <span class="text-xs leading-none">A-</span>
+                </button>
+                <span class="text-xs text-gray-500 dark:text-gray-400 min-w-[2.5rem] text-center" x-text="$store.fontSize.label"></span>
+                <button type="button"
+                    class="font-scale-btn"
+                    title="{{ __('app.font_increase') }}"
+                    @click="$store.fontSize.increase()"
+                    :disabled="$store.fontSize.atMax">
+                    <span class="text-sm leading-none">A+</span>
+                </button>
+            </div>
             <div class="hidden space-x-6 min-h-8 md:flex md:items-center md:ml-5">
                 <x-ts-theme-switch only-icons />
             </div>
@@ -336,6 +353,24 @@
             {{-- responsive settings options --}}
             <div class="py-2 pl-4 border-t border-gray-200">
                 <x-ts-theme-switch only-icons />
+            </div>
+            {{-- font size controls --}}
+            <div class="py-2 pl-4 border-t border-gray-200">
+                <div class="flex items-center gap-1" x-data>
+                    <button type="button"
+                        class="font-scale-btn"
+                        @click="$store.fontSize.decrease()"
+                        :disabled="$store.fontSize.atMin">
+                        <span class="text-xs leading-none">A-</span>
+                    </button>
+                    <span class="text-xs text-gray-500 dark:text-gray-400 min-w-[2.5rem] text-center" x-text="$store.fontSize.label"></span>
+                    <button type="button"
+                        class="font-scale-btn"
+                        @click="$store.fontSize.increase()"
+                        :disabled="$store.fontSize.atMax">
+                        <span class="text-sm leading-none">A+</span>
+                    </button>
+                </div>
             </div>
             <div class="py-1 pl-4 border-t border-gray-200">
                 <x-set.offcanvas />
