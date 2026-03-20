@@ -89,7 +89,7 @@
 | VIS-04 | Phase 2 | Pending |
 | CUST-01 | Phase 2 | Pending |
 | CUST-02 | Phase 2 | Pending |
-| CUST-03 | Phase 2 | Pending |
+| CUST-03 | Future | Deferred - advanced settings feature |
 
 **Coverage:**
 - v1 requirements: 16 total
