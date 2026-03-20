@@ -131,4 +131,7 @@ return [
 
     'under_construction' => 'កំពុងសាងសង់',
     'demonstration'      => 'ការបង្ហាញ',
+
+    'theme_light' => 'របោះពន្លឺ',
+    'theme_dark'  => 'របោះងងឹត',
 ];

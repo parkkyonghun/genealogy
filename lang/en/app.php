@@ -131,4 +131,7 @@ return [
 
     'under_construction' => 'Under construction',
     'demonstration'      => 'Demonstration',
+
+    'theme_light' => 'Light mode',
+    'theme_dark'  => 'Dark mode',
 ];
