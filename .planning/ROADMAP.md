@@ -3,6 +3,8 @@
 ## Phase 1: Foundation & Visual Identity
 **Goal**: Establish warm, family-oriented visual foundation with Khmer localization
 **Requirements**: DESIGN-01, DESIGN-02, DESIGN-03, DESIGN-04, BRAND-01, BRAND-02, BRAND-03, TYPE-01, TYPE-02, TYPE-03, COPY-01, COPY-02, COPY-03, COPY-04, ASSET-01, ASSET-02, ASSET-03
+**Status**: Complete
+
 **Success Criteria**:
 1. Consistent warm/earthy color palette across all pages
 2. Custom tree-themed logo visible in header
@@ -23,5 +25,18 @@
 3. Accessibility features (font sizing) usable
 4. All active v1 and v2 requirements covered (VIS-03, CUST-03 deferred)
 
+## Phase 3: Photo Upload Fix
+**Goal**: Fix photo upload functionality and verify PostgreSQL compatibility
+**Requirements**: UPLOAD-01, UPLOAD-02, UPLOAD-03, UPLOAD-04, UPLOAD-05, PG-01, PG-02, PG-03
+
+**Success Criteria**:
+1. Photos upload successfully and save to storage
+2. Multiple image sizes generated (original, 096, 384)
+3. Watermark applied when enabled
+4. Upload errors logged and displayed to user
+5. Photo gallery displays uploaded photos correctly
+6. All database queries compatible with PostgreSQL
+
 ---
 *Roadmap created: 2026-03-19*
+*Last updated: 2026-03-21 after v1.1 milestone start*

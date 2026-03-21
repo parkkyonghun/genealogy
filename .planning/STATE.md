@@ -2,10 +2,10 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Backend Stabilization
-status: defining_requirements
-last_updated: "2026-03-21T04:30:00.000Z"
+status: roadmap_created
+last_updated: "2026-03-21T04:35:00.000Z"
 progress:
-  total_phases: 0
+  total_phases: 1
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -18,18 +18,27 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-21 after v1.1 milestone start)
 
 **Core value:** Family connection through visual storytelling — Preserve and present family heritage in a warm, inviting interface that feels personal, not clinical.
-**Current focus:** Milestone v1.1: Backend Stabilization
+**Current focus:** Phase 3: Photo Upload Fix
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 3 (ready to plan)
 Plan: —
-Status: Defining requirements
-Last activity: 2026-03-21 — Milestone v1.1 started
+Status: Roadmap created
+Last activity: 2026-03-21 — Roadmap created for v1.1
 
 ## Phase Status
 
-No phases defined yet. Roadmap will be created after requirements are defined.
+### Phase 3: Photo Upload Fix
+- **Status:** Not Started
+- **Requirements:** UPLOAD-01, UPLOAD-02, UPLOAD-03, UPLOAD-04, UPLOAD-05, PG-01, PG-02, PG-03
+- **Success Criteria:**
+  1. Photos upload successfully and save to storage
+  2. Multiple image sizes generated (original, 096, 384)
+  3. Watermark applied when enabled
+  4. Upload errors logged and displayed to user
+  5. Photo gallery displays uploaded photos correctly
+  6. All database queries compatible with PostgreSQL
 
 ## Key Decisions
 
@@ -45,4 +54,4 @@ No phases defined yet. Roadmap will be created after requirements are defined.
 
 - **Initialized:** 2026-03-19
 - **Version:** v1.1
-- **Last updated:** 2026-03-21 after v1.1 milestone start
+- **Last updated:** 2026-03-21 after roadmap creation
