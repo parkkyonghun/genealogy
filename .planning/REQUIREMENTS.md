@@ -1,56 +1,68 @@
 # Requirements: Family Genealogy App
 
 **Defined:** 2026-03-19
+**Last Updated:** 2026-03-21
 **Core Value:** Family connection through visual storytelling — Preserve and present family heritage in a warm, inviting interface that feels personal, not clinical.
 
-## v1 Requirements
+## v1.0 Requirements (Completed)
 
 ### Visual Design
-
-- [ ] **DESIGN-01**: Warm/earthy color palette applied throughout (browns, greens, amber accents)
-- [ ] **DESIGN-02**: Custom Tailwind theme with CSS variables for colors
-- [ ] **DESIGN-03**: Heritage-inspired card styling (warm borders, subtle textures)
-- [ ] **DESIGN-04**: Responsive design optimized for all devices
+- [x] **DESIGN-01**: Warm/earthy color palette applied throughout
+- [x] **DESIGN-02**: Custom Tailwind theme with CSS variables
+- [x] **DESIGN-03**: Heritage-inspired card styling
+- [x] **DESIGN-04**: Responsive design optimized for all devices
 
 ### Logo & Branding
-
-- [ ] **BRAND-01**: Tree/genealogy-themed logo design
-- [ ] **BRAND-02**: Logo integrated into navigation header
-- [ ] **BRAND-03**: Favicon matching the tree theme
+- [x] **BRAND-01**: Tree/genealogy-themed logo design
+- [x] **BRAND-02**: Logo integrated into navigation header
+- [x] **BRAND-03**: Favicon matching the tree theme
 
 ### Typography
-
-- [ ] **TYPE-01**: Khmer fonts (Hanuman, Koulen) properly configured
-- [ ] **TYPE-02**: Readable font sizes meeting WCAG AA standards
-- [ ] **TYPE-03**: Consistent heading hierarchy throughout
+- [x] **TYPE-01**: Khmer fonts (Hanuman, Koulen) properly configured
+- [x] **TYPE-02**: Readable font sizes meeting WCAG AA standards
+- [x] **TYPE-03**: Consistent heading hierarchy throughout
 
 ### Content & Copy
-
-- [ ] **COPY-01**: Primary UI strings in Khmer (buttons, labels, messages)
-- [ ] **COPY-02**: Welcome messages and page headings in Khmer
-- [ ] **COPY-03**: Person field labels in Khmer
-- [ ] **COPY-04**: Placeholder text appropriate for family use
+- [x] **COPY-01**: Primary UI strings in Khmer
+- [x] **COPY-02**: Welcome messages and page headings in Khmer
+- [x] **COPY-03**: Person field labels in Khmer
+- [x] **COPY-04**: Placeholder text appropriate for family use
 
 ### Images & Assets
+- [x] **ASSET-01**: Custom hero/welcome images
+- [x] **ASSET-02**: Empty state illustrations
+- [x] **ASSET-03**: Consistent image styling across the app
 
-- [ ] **ASSET-01**: Custom hero/welcome images (warm, family-oriented)
-- [ ] **ASSET-02**: Empty state illustrations
-- [ ] **ASSET-03**: Consistent image styling across the app
+## v1.1 Requirements (Backend Stabilization)
 
-## v2 Requirements
+### Photo Upload Fix
+
+- [ ] **UPLOAD-01**: Photos upload successfully and save to storage
+- [ ] **UPLOAD-02**: Multiple image sizes are generated (original, 096, 384)
+- [ ] **UPLOAD-03**: Watermark is applied when enabled
+- [ ] **UPLOAD-04**: Upload errors are logged and displayed to user
+- [ ] **UPLOAD-05**: Photo gallery displays uploaded photos correctly
+
+### PostgreSQL Verification
+
+- [ ] **PG-01**: Database connections work with PostgreSQL
+- [ ] **PG-02**: File uploads don't depend on database (filesystem-only)
+- [ ] **PG-03**: All queries are compatible with PostgreSQL
+
+## v2 Requirements (Deferred)
 
 ### Tree Visualization Features
 
-- [ ] **VIS-01**: Interactive family tree visualization (top-down or radial view)
-- [ ] **VIS-02**: Relationship highlighting and filtering
-- [ ] **VIS-03**: Export tree as image or PDF
-- [ ] **VIS-04**: Animated transitions between views
+- **VIS-01**: Interactive family tree visualization (top-down or radial view)
+- **VIS-02**: Relationship highlighting and filtering
+- **VIS-03**: Export tree as image or PDF
+- **VIS-04**: Animated transitions between views
 
 ### Advanced Customization
 
-- [ ] **CUST-01**: Theme switcher (warm/dark modes)
-- [ ] **CUST-02**: Font size adjustment for accessibility
-- [ ] **CUST-03**: Custom color palette selection
+- **CUST-01**: Theme switcher (warm/dark modes)
+- **CUST-02**: Font size adjustment for accessibility
+- **CUST-03**: Custom color palette selection
 
 ## Out of Scope
 
@@ -66,36 +78,45 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DESIGN-01 | Phase 1 | Pending |
-| DESIGN-02 | Phase 1 | Pending |
-| DESIGN-03 | Phase 1 | Pending |
-| DESIGN-04 | Phase 1 | Pending |
-| BRAND-01 | Phase 1 | Pending |
-| BRAND-02 | Phase 1 | Pending |
-| BRAND-03 | Phase 1 | Pending |
-| TYPE-01 | Phase 1 | Pending |
-| TYPE-02 | Phase 1 | Pending |
-| TYPE-03 | Phase 1 | Pending |
-| COPY-01 | Phase 1 | Pending |
-| COPY-02 | Phase 1 | Pending |
-| COPY-03 | Phase 1 | Pending |
-| COPY-04 | Phase 1 | Pending |
-| ASSET-01 | Phase 1 | Pending |
-| ASSET-02 | Phase 1 | Pending |
-| ASSET-03 | Phase 1 | Pending |
-| VIS-01 | Phase 2 | Pending |
-| VIS-02 | Phase 2 | Pending |
-| VIS-03 | Phase 2 | Pending |
-| VIS-04 | Phase 2 | Pending |
-| CUST-01 | Phase 2 | Pending |
-| CUST-02 | Phase 2 | Pending |
-| CUST-03 | Future | Deferred - advanced settings feature |
+| DESIGN-01 | Phase 1 | Complete |
+| DESIGN-02 | Phase 1 | Complete |
+| DESIGN-03 | Phase 1 | Complete |
+| DESIGN-04 | Phase 1 | Complete |
+| BRAND-01 | Phase 1 | Complete |
+| BRAND-02 | Phase 1 | Complete |
+| BRAND-03 | Phase 1 | Complete |
+| TYPE-01 | Phase 1 | Complete |
+| TYPE-02 | Phase 1 | Complete |
+| TYPE-03 | Phase 1 | Complete |
+| COPY-01 | Phase 1 | Complete |
+| COPY-02 | Phase 1 | Complete |
+| COPY-03 | Phase 1 | Complete |
+| COPY-04 | Phase 1 | Complete |
+| ASSET-01 | Phase 1 | Complete |
+| ASSET-02 | Phase 1 | Complete |
+| ASSET-03 | Phase 1 | Complete |
+| UPLOAD-01 | Phase 3 | Pending |
+| UPLOAD-02 | Phase 3 | Pending |
+| UPLOAD-03 | Phase 3 | Pending |
+| UPLOAD-04 | Phase 3 | Pending |
+| UPLOAD-05 | Phase 3 | Pending |
+| PG-01 | Phase 3 | Pending |
+| PG-02 | Phase 3 | Pending |
+| PG-03 | Phase 3 | Pending |
+| VIS-01 | Future | Deferred |
+| VIS-02 | Future | Deferred |
+| VIS-03 | Future | Deferred |
+| VIS-04 | Future | Deferred |
+| CUST-01 | Future | Deferred |
+| CUST-02 | Future | Deferred |
+| CUST-03 | Future | Deferred |
 
 **Coverage:**
-- v1 requirements: 16 total
-- Mapped to phases: 16
+- v1 requirements: 16 total (all complete)
+- v1.1 requirements: 8 total (pending)
+- Mapped to phases: 24
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-19*
-*Last updated: 2026-03-19 after roadmap creation*
+*Last updated: 2026-03-21 after v1.1 milestone start*
