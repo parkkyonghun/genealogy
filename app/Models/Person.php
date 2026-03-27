@@ -152,7 +152,7 @@ class Person extends Model implements HasMedia
             $birth_year = (int) $birth_year;
 
             $query->where(function ($q) use ($birth_year) {
-                $q->whereNull('dob')->orWhere(DB::raw('YEAR(dob)'), '<=', $birth_year);
+                $q->whereNull('dob')->orWhere(DB::raw('EXTRACT(YEAR FROM dob)'), '<=', $birth_year);
             })
                 ->where(function ($q) use ($birth_year) {
                     $q->whereNull('yob')->orWhere('yob', '<=', $birth_year);
@@ -166,7 +166,7 @@ class Person extends Model implements HasMedia
             $birth_year = (int) $birth_year;
 
             $query->where(function ($q) use ($birth_year) {
-                $q->whereNull('dob')->orWhere(DB::raw('YEAR(dob)'), '>=', $birth_year);
+                $q->whereNull('dob')->orWhere(DB::raw('EXTRACT(YEAR FROM dob)'), '>=', $birth_year);
             })
                 ->where(function ($q) use ($birth_year) {
                     $q->whereNull('yob')->orWhere('yob', '>=', $birth_year);
@@ -185,7 +185,7 @@ class Person extends Model implements HasMedia
             $max_age    = $birth_year + $offset;
 
             $query->where(function ($q) use ($min_age, $max_age) {
-                $q->whereNull('dob')->orWhereBetween(DB::raw('YEAR(dob)'), [$min_age, $max_age]);
+                $q->whereNull('dob')->orWhereBetween(DB::raw('EXTRACT(YEAR FROM dob)'), [$min_age, $max_age]);
             })
                 ->where(function ($q) use ($min_age, $max_age) {
                     $q->whereNull('yob')->orWhereBetween('yob', [$min_age, $max_age]);

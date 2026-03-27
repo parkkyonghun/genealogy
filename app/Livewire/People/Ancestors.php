@@ -68,7 +68,7 @@ class Ancestors extends Component
                 SELECT
                     id, firstname, surname, sex, father_id, mother_id, dod, yod, team_id, photo,
                     0 AS degree,
-                    CAST(id AS CHAR(1024)) AS sequence
+                    CAST(id AS VARCHAR(1024)) AS sequence
                 FROM people
                 WHERE deleted_at IS NULL AND id = $personId
 
@@ -77,7 +77,7 @@ class Ancestors extends Component
                 SELECT
                     p.id, p.firstname, p.surname, p.sex, p.father_id, p.mother_id, p.dod, p.yod, p.team_id, p.photo,
                     a.degree + 1 AS degree,
-                    CAST(CONCAT(a.sequence, ',', p.id) AS CHAR(1024)) AS sequence
+                    CAST(a.sequence || ',' || p.id AS VARCHAR(1024)) AS sequence
                 FROM people p
                 JOIN ancestors a ON p.id = a.father_id OR p.id = a.mother_id
                 WHERE p.deleted_at IS NULL

@@ -8,6 +8,7 @@ use App\PersonPhotos;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Number;
 use Illuminate\View\View;
@@ -16,6 +17,7 @@ use Livewire\WithFileUploads;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 use TallStackUi\Traits\Interactions;
+use Throwable;
 
 class Photos extends Component
 {
@@ -100,13 +102,22 @@ class Photos extends Component
     public function save(): void
     {
         if ($this->uploads) {
-            $personPhotos = new PersonPhotos($this->person);
+            try {
+                $personPhotos = new PersonPhotos($this->person);
 
-            $personPhotos->save($this->uploads);
+                $personPhotos->save($this->uploads);
 
-            $this->toast()->success(__('app.save'), trans_choice('person.photos_saved', count($this->uploads)))->flash()->send();
+                $this->toast()->success(__('app.save'), trans_choice('person.photos_saved', count($this->uploads)))->flash()->send();
 
-            $this->redirect(route('people.edit-photos', ['person' => $this->person->id]));
+                $this->redirect(route('people.edit-photos', ['person' => $this->person->id]));
+            } catch (Throwable $e) {
+                Log::error('Photo upload error', [
+                    'person_id' => $this->person->id,
+                    'error'     => $e->getMessage(),
+                ]);
+
+                $this->toast()->error(__('app.error'), $e->getMessage())->flash()->send();
+            }
         }
     }
 
@@ -156,7 +167,7 @@ class Photos extends Component
         $teamId = $this->person->team_id;
 
         return Finder::create()
-            ->in(public_path("storage/photos/{$teamId}"))
+            ->in(Storage::disk('photos')->path((string) $teamId))
             ->name("{$this->person->id}_*.webp");
     }
 
@@ -203,7 +214,12 @@ class Photos extends Component
      */
     private function setNewPrimaryPhoto(): void
     {
-        $files = File::glob(public_path("storage/photos/{$this->person->team_id}/{$this->person->id}_*.webp"));
+        $teamId   = (string) $this->person->team_id;
+        $personId = $this->person->id;
+
+        $files = File::glob(
+            Storage::disk('photos')->path("{$teamId}/{$personId}_*.webp")
+        );
 
         $newPrimary = $files ? basename($files[0]) : null;
 

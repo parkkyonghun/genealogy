@@ -244,3 +244,15 @@ Ran three verification commands:
 9. ✅ Khmer locale — all new UI strings display in Khmer Unicode
 10. ✅ `npm run build` completes without errors
 11. ✅ `php artisan view:cache` completes without errors
+
+---
+
+## Gap Closure Fix — 2026-03-20
+
+### Task 1.1 — Add `Alpine.start()` to trigger `alpine:init`
+**Committed:** `fix(02): add Alpine.start() to fix font size buttons`
+
+- **File:** `resources/js/app.js:42`
+- **Change:** Added `Alpine.start();` after the `alpine:init` event listener closing `});`.
+- **Root Cause:** `Alpine.start()` was never called, so `alpine:init` never fired, `$store.fontSize` remained `undefined`, and font size buttons crashed at runtime.
+- **Result:** Font size `A-`/`A+` buttons now function correctly.

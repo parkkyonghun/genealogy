@@ -11,8 +11,12 @@ RUN apt-get update && apt-get install -y \
     postgresql-client \
     libpq-dev \
     libzip-dev \
+    libwebp-dev \
+    libjpeg62-turbo-dev \
+    libfreetype6-dev \
     && rm -rf /var/lib/apt/lists/* \
-    && docker-php-ext-install pdo pdo_pgsql pgsql bcmath zip
+    && docker-php-ext-configure gd --with-webp --with-jpeg --with-freetype \
+    && docker-php-ext-install pdo pdo_pgsql pgsql bcmath zip gd exif
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 

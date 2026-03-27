@@ -57,7 +57,7 @@ class TreeInteractive extends Component
     public function selectPerson(int $id): void
     {
         $this->selectedPersonId = $id;
-        $this->person = Person::find($id);
+        $this->person           = Person::find($id);
 
         $this->loadAncestors();
         $this->loadDescendants();
@@ -101,7 +101,7 @@ class TreeInteractive extends Component
     {
         $this->ancestors = collect(DB::select($this->getAncestorQuery()));
 
-        $maxDegree = $this->ancestors->max('degree') ?? 0;
+        $maxDegree               = $this->ancestors->max('degree') ?? 0;
         $this->ancestorLevelsMax = min((int) $maxDegree + 1, 10);
 
         if ($this->ancestorLevels > $this->ancestorLevelsMax) {
@@ -113,7 +113,7 @@ class TreeInteractive extends Component
     {
         $this->descendants = collect(DB::select($this->getDescendantQuery()));
 
-        $maxDegree = $this->descendants->max('degree') ?? 0;
+        $maxDegree                 = $this->descendants->max('degree') ?? 0;
         $this->descendantLevelsMax = min((int) $maxDegree + 1, 10);
 
         if ($this->descendantLevels > $this->descendantLevelsMax) {
@@ -135,7 +135,7 @@ class TreeInteractive extends Component
                 SELECT
                     id, firstname, surname, sex, father_id, mother_id, dod, yod, team_id, photo,
                     0 AS degree,
-                    CAST(id AS CHAR(1024)) AS sequence
+                    CAST(id AS VARCHAR(1024)) AS sequence
                 FROM people
                 WHERE deleted_at IS NULL AND id = $personId
 
@@ -144,7 +144,7 @@ class TreeInteractive extends Component
                 SELECT
                     p.id, p.firstname, p.surname, p.sex, p.father_id, p.mother_id, p.dod, p.yod, p.team_id, p.photo,
                     a.degree + 1 AS degree,
-                    CAST(CONCAT(a.sequence, ',', p.id) AS CHAR(1024)) AS sequence
+                    CAST(a.sequence || ',' || p.id AS VARCHAR(1024)) AS sequence
                 FROM people p
                 JOIN ancestors a ON p.id = a.father_id OR p.id = a.mother_id
                 WHERE p.deleted_at IS NULL
@@ -165,7 +165,7 @@ class TreeInteractive extends Component
                 SELECT
                     id, firstname, surname, sex, father_id, mother_id, dod, yod, team_id, photo, dob, yob,
                     0 AS degree,
-                    CAST(id AS CHAR(1024)) AS sequence
+                    CAST(id AS VARCHAR(1024)) AS sequence
                 FROM people
                 WHERE deleted_at IS NULL AND id = $personId
 
@@ -174,7 +174,7 @@ class TreeInteractive extends Component
                 SELECT
                     p.id, p.firstname, p.surname, p.sex, p.father_id, p.mother_id, p.dod, p.yod, p.team_id, p.photo, p.dob, p.yob,
                     d.degree + 1 AS degree,
-                    CAST(CONCAT(d.sequence, ',', p.id) AS CHAR(1024)) AS sequence
+                    CAST(d.sequence || ',' || p.id AS VARCHAR(1024)) AS sequence
                 FROM people p
                 JOIN descendants d ON d.id = p.father_id OR d.id = p.mother_id
                 WHERE p.deleted_at IS NULL

@@ -97,7 +97,7 @@ class DeveloperController extends Controller
     {
         $title = __('userlog.visitors');
 
-        $statistics_year = Userlog::selectRaw('YEAR(created_at) AS period')
+        $statistics_year = Userlog::selectRaw('EXTRACT(YEAR FROM created_at) AS period')
             ->selectRaw('COUNT(*) AS visitors')
             ->groupBy('period')
             ->orderBy('period')
@@ -106,7 +106,7 @@ class DeveloperController extends Controller
         $statistics_year_labels = $statistics_year->pluck('period')->toArray();
         $statistics_year_values = $statistics_year->pluck('visitors')->toArray();
 
-        $statistics_month = Userlog::selectRaw('LPAD(MONTH(created_at), 2, 0) AS period')
+        $statistics_month = Userlog::selectRaw("LPAD(EXTRACT(MONTH FROM created_at)::text, 2, '0') AS period")
             ->selectRaw('COUNT(*) AS visitors')
             ->whereYear('created_at', date('Y'))
             ->groupBy('period')
@@ -116,7 +116,7 @@ class DeveloperController extends Controller
         $statistics_month_labels = $statistics_month->pluck('period')->toArray();
         $statistics_month_values = $statistics_month->pluck('visitors')->toArray();
 
-        $statistics_week = Userlog::selectRaw('LPAD(WEEK(created_at, 3), 2, 0) AS period')
+        $statistics_week = Userlog::selectRaw("LPAD(EXTRACT(WEEK FROM created_at)::text, 2, '0') AS period")
             ->selectRaw('COUNT(*) AS visitors')
             ->whereYear('created_at', date('Y'))
             ->groupBy('period')

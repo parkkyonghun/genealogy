@@ -6,9 +6,11 @@ namespace App;
 
 use App\Models\Person;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
+use Throwable;
 
 class PersonPhotos
 {
@@ -36,12 +38,28 @@ class PersonPhotos
         $this->ensureDirectoriesExist();
 
         $lastIndex = $this->getLastImageIndex();
+        $errors    = [];
 
         foreach ($photos as $photo) {
-            $this->savePhoto($photo, ++$lastIndex);
+            try {
+                $this->savePhoto($photo, ++$lastIndex);
+            } catch (Throwable $e) {
+                Log::error('Photo upload failed', [
+                    'person_id' => $this->person->id,
+                    'team_id'   => $this->person->team_id,
+                    'filename'  => $photo instanceof \Illuminate\Http\UploadedFile ? $photo->getClientOriginalName() : 'unknown',
+                    'error'     => $e->getMessage(),
+                ]);
+
+                $errors[] = $e->getMessage();
+            }
         }
 
         $this->cleanupTemporaryFiles();
+
+        if (! empty($errors)) {
+            throw new \RuntimeException('Photo upload failed: ' . implode(', ', $errors));
+        }
     }
 
     protected function ensureDirectoriesExist(): void
@@ -57,7 +75,12 @@ class PersonPhotos
 
     protected function getLastImageIndex(): int
     {
-        $files = File::glob(public_path() . '/storage/photos/' . $this->person->team_id . '/' . $this->person->id . '_*.webp');
+        $teamId   = $this->person->team_id;
+        $personId = $this->person->id;
+
+        $files = File::glob(
+            Storage::disk('photos')->path("{$teamId}/{$personId}_*.webp")
+        );
 
         if ($files) {
             $lastFile = last($files);
@@ -73,11 +96,7 @@ class PersonPhotos
         $timestamp = now()->format('YmdHis');
         $imageName = "{$this->person->id}_" . str_pad((string) $index, 3, '0', STR_PAD_LEFT) . "_{$timestamp}.{$this->config['type']}";
 
-        if ($this->config['add_watermark']) {
-            $this->processAndSaveImage($photo, $imageName, true);
-        } else {
-            $this->processAndSaveImage($photo, $imageName, false);
-        }
+        $this->processAndSaveImage($photo, $imageName, $this->config['add_watermark']);
 
         if (empty($this->person->photo)) {
             $this->person->update(['photo' => $imageName]);
@@ -101,6 +120,8 @@ class PersonPhotos
             ],
         ];
 
+        $teamId = $this->person->team_id;
+
         foreach ($paths as $disk => $dimensions) {
             $image = $this->imageManager
                 ->read($photo)
@@ -109,13 +130,13 @@ class PersonPhotos
                     height: $dimensions['height']
                 );
 
-            if ($addWatermark) {
+            if ($addWatermark && file_exists(public_path('img/watermark.png'))) {
                 $image->place(public_path('img/watermark.png'), 'bottom-left', 5, 5);
             }
 
             $image
                 ->toWebp(quality: $this->config['quality'])
-                ->save(storage_path("app/public/{$disk}/{$this->person->team_id}/{$imageName}"));
+                ->save(Storage::disk($disk)->path("{$teamId}/{$imageName}"));
         }
     }
 

@@ -13,7 +13,7 @@ class GenderSeeder extends Seeder
     public function run(): void
     {
         DB::Statement("
-            INSERT INTO `genders` (`name`) VALUES
+            INSERT INTO genders (name) VALUES
             ('Agender'),
             ('Androgyne'),
             ('Androgynous'),

@@ -37,17 +37,17 @@
 
 ### Photo Upload Fix
 
-- [ ] **UPLOAD-01**: Photos upload successfully and save to storage
-- [ ] **UPLOAD-02**: Multiple image sizes are generated (original, 096, 384)
-- [ ] **UPLOAD-03**: Watermark is applied when enabled
-- [ ] **UPLOAD-04**: Upload errors are logged and displayed to user
-- [ ] **UPLOAD-05**: Photo gallery displays uploaded photos correctly
+- [x] **UPLOAD-01**: Photos upload successfully and save to storage
+- [x] **UPLOAD-02**: Multiple image sizes are generated (original, 096, 384)
+- [x] **UPLOAD-03**: Watermark is applied when enabled
+- [x] **UPLOAD-04**: Upload errors are logged and displayed to user
+- [x] **UPLOAD-05**: Photo gallery displays uploaded photos correctly
 
 ### PostgreSQL Verification
 
-- [ ] **PG-01**: Database connections work with PostgreSQL
-- [ ] **PG-02**: File uploads don't depend on database (filesystem-only)
-- [ ] **PG-03**: All queries are compatible with PostgreSQL
+- [x] **PG-01**: Database connections work with PostgreSQL
+- [x] **PG-02**: File uploads don't depend on database (filesystem-only)
+- [x] **PG-03**: All queries are compatible with PostgreSQL
 
 ## v2 Requirements (Deferred)
 
@@ -95,14 +95,14 @@
 | ASSET-01 | Phase 1 | Complete |
 | ASSET-02 | Phase 1 | Complete |
 | ASSET-03 | Phase 1 | Complete |
-| UPLOAD-01 | Phase 3 | Pending |
-| UPLOAD-02 | Phase 3 | Pending |
-| UPLOAD-03 | Phase 3 | Pending |
-| UPLOAD-04 | Phase 3 | Pending |
-| UPLOAD-05 | Phase 3 | Pending |
-| PG-01 | Phase 3 | Pending |
-| PG-02 | Phase 3 | Pending |
-| PG-03 | Phase 3 | Pending |
+| UPLOAD-01 | Phase 3 | Complete |
+| UPLOAD-02 | Phase 3 | Complete |
+| UPLOAD-03 | Phase 3 | Complete |
+| UPLOAD-04 | Phase 3 | Complete |
+| UPLOAD-05 | Phase 3 | Complete |
+| PG-01 | Phase 3 | Complete |
+| PG-02 | Phase 3 | Complete |
+| PG-03 | Phase 3 | Complete |
 | VIS-01 | Future | Deferred |
 | VIS-02 | Future | Deferred |
 | VIS-03 | Future | Deferred |
@@ -113,10 +113,10 @@
 
 **Coverage:**
 - v1 requirements: 16 total (all complete)
-- v1.1 requirements: 8 total (pending)
+- v1.1 requirements: 8 total (all complete)
 - Mapped to phases: 24
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-19*
-*Last updated: 2026-03-21 after v1.1 milestone start*
+*Last updated: 2026-03-21 after Phase 3 completion*
