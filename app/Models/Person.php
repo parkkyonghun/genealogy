@@ -211,7 +211,7 @@ class Person extends Model implements HasMedia
                 $age = (int) Carbon::parse($this->dob)->diffInYears($this->dod);
             } elseif ($this->yod) {
                 // deceased based on dob & yod
-                $age = $this->yod - Carbon::parse($this->dob)->format('Y');
+                $age = $this->yod - Carbon::parse($this->dob)->year;
             } else {
                 // living
                 $age = (int) Carbon::parse($this->dob)->diffInYears();
@@ -219,13 +219,13 @@ class Person extends Model implements HasMedia
         } elseif ($this->yob) {
             if ($this->dod) {
                 // deceased based on yob & dod
-                $age = Carbon::parse($this->dod)->format('Y') - $this->yod;
+                $age = Carbon::parse($this->dod)->year - $this->yob;
             } elseif ($this->yod) {
                 // deceased based on yob & yod
                 $age = $this->yod - $this->yob;
             } else {
                 // living
-                $age = Carbon::today()->format('Y') - $this->yob;
+                $age = Carbon::today()->year - $this->yob;
             }
         } else {
             $age = null;
